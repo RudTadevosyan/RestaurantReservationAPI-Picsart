@@ -1,0 +1,33 @@
+# Build outputs
+bin/
+obj/
+
+# IDE
+.vs/
+*.user
+*.suo
+.vscode/
+.idea/
+*.iml
+*.sln.iml
+
+# Logs
+*.log
+
+# Database
+*.db
+*.db-journal
+
+#Ef core Migrations
+/Migrations
+
+# Secrets / local settings
+appsettings.json
+appsettings.*.json
+secrets.json
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
