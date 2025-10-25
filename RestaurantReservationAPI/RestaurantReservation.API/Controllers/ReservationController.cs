@@ -35,7 +35,6 @@ public class ReservationController : ControllerBase
 
     [HttpPost]
     [Authorize(Roles = "Admin,Client")]
-    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> AddReservation([FromBody] CreateReservationDto reservationDto)
     {
         if(!ModelState.IsValid) return BadRequest(ModelState);

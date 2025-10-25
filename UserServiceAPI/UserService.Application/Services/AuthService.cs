@@ -31,17 +31,17 @@ public class AuthService : IAuthService
         _mapper = mapper;
     }
 
-    public async Task<AuthResponseDto> RegisterAsync(RegisterDto dto)
+    public async Task<AuthResponseDto> RegisterAsync(RegisterDto registerDto)
     {
         // mapping user
-        var user = _mapper.Map<User>(dto);
+        var user = _mapper.Map<User>(registerDto);
 
         // creating user
-        var result = await _userManager.CreateAsync(user, dto.Password);
+        var result = await _userManager.CreateAsync(user, registerDto.Password);
         if(!result.Succeeded)
             throw new NotFoundException(string.Join(", ", result.Errors.Select(e => e.Description)));
 
-        var role = dto.Role.Trim();
+        var role = registerDto.Role.Trim();
         if (role.Equals("Admin", StringComparison.OrdinalIgnoreCase))
             role = "Admin";
         else if (role.Equals("Client", StringComparison.OrdinalIgnoreCase))
@@ -58,14 +58,14 @@ public class AuthService : IAuthService
         return await GenerateJwt(user);
     }
 
-    public async Task<AuthResponseDto> LoginAsync(LoginDto dto)
+    public async Task<AuthResponseDto> LoginAsync(LoginDto loginDto)
     {
         // find user with email
-        var user = await _userManager.FindByEmailAsync(dto.Email)
-            ?? throw new NotFoundException($"User with email {dto.Email} not found");
+        var user = await _userManager.FindByEmailAsync(loginDto.Email)
+            ?? throw new NotFoundException($"User with email {loginDto.Email} not found");
         
         // check password
-        var result = await _signInManager.CheckPasswordSignInAsync(user, dto.Password, false);
+        var result = await _signInManager.CheckPasswordSignInAsync(user, loginDto.Password, false);
         if(!result.Succeeded)
             throw new DomainException($"Invalid password.");
         
@@ -73,12 +73,12 @@ public class AuthService : IAuthService
         return await GenerateJwt(user);
     }
 
-    public async Task DeleteUserAsync(DeleteUserDto dto)
+    public async Task DeleteUserAsync(DeleteUserDto deleteUserDto)
     {
-        var user = await _userManager.FindByEmailAsync(dto.Email)
-            ?? throw new NotFoundException($"User with email {dto.Email} not found");
+        var user = await _userManager.FindByEmailAsync(deleteUserDto.Email)
+            ?? throw new NotFoundException($"User with email {deleteUserDto.Email} not found");
         
-        var passwordCheck = await _signInManager.CheckPasswordSignInAsync(user, dto.Password, false);
+        var passwordCheck = await _signInManager.CheckPasswordSignInAsync(user, deleteUserDto.Password, false);
         if(!passwordCheck.Succeeded)
             throw new DomainException($"Invalid password.");
         

@@ -10,3 +10,31 @@ Services communicate via HTTP using IHttpClientFactory, have separate databases,
 - [PostgreSQL](https://www.postgresql.org/download/) (version 13 or higher)
 - [dotnet-ef] tool
 
+### Configure appsettings.json for both solutions
+```bash
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+
+  "ConnectionStrings": {
+    "ReservationDbConnection": "Host=localhost;Port=5432;Database=ReservationDb;Username=postgres;Password=YOURPASSWORDOFDATABASE"
+  },
+
+  "Jwt": {
+    "Key": "YourSuperSecretKeyHere123456789000_JWT",
+    "Issuer": "UserServiceAPI",
+    "Audience": "RestaurantReservationAPI"
+  },
+  
+  "UserService": {
+    "BaseUrl": "http://localhost:????"
+  },
+
+  "AllowedHosts": "*"
+}
+
+```
